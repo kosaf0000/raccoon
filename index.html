@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0f0f11">
+<title>비공개 페이지</title>
+<link rel="icon" href="data:,">
+<style id="gateCss">
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:20px;background:#0f0f11;color:#f5f5f6;font:16px/1.6 "Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+form{width:min(340px,100%);display:grid;gap:12px}
+h1{margin:0 0 4px;font-size:22px}
+input,button{font:inherit;min-height:48px;border-radius:8px;padding:0 14px;width:100%}
+input{background:#19191c;color:inherit;border:1px solid #55555e}
+button{background:#f5f5f6;color:#0f0f11;border:0;font-weight:700;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+p{margin:0;min-height:1.6em;color:#ff8a8e}
+</style>
+</head>
+<body>
+<form id="gate">
+  <h1>비공개 페이지</h1>
+  <label for="pw">비밀번호</label>
+  <input id="pw" type="password" autocomplete="current-password" required autofocus>
+  <button>들어가기</button>
+  <p id="msg" role="alert"></p>
+</form>
+<noscript>자바스크립트를 켜야 열 수 있다.</noscript>
+<script>
+(()=>{
+const C={"salt":"5rUHr4M6yx01cRGNxz/RGA==","iter":1000000,"priv":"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","key":"fn4zssKO7JUUW8en7L8q51NKneXj+lwolKimPgjIV1fRQTLVngH7s2hIkqSmraYXX5tUuDFwpg5iyCly9K+TSwMRDX7vt63pvrA6CgI6i5a2by3mlDJIks5VfhyKhJyTJbU8F5G44oGIYy1QOgHozAvLGXRIpACDJagbmY+6vOC0xLobDHMKeW+7QjS52rfM/pHK/hn8XA5iwBmPi5MPDQqYdit1QalVfuKGbc0a3MHsigpyO2tqh58uEi2VHiMC6l9ZE0lutO++jUVRA7HS83JU+QlHHOvqmLBH2SYGPTAQEBzrpNSrz99GRYdILd+MyglCXflocvrn/AG4sVbfHnnqlKjLuweY+kjNfRaHb2Cg4zRwqhrM392esgE1Qzh4ipvRRF0EDFUS2+w+uYcMl+nwwo5/izliDMIy/04FmibFmNZ9BUnp8xKl8D9z6bTnBdtxP6KdZF4EX37+VZSIGhFp4xbCHEXJl5xoLGwAISuJaKpHdu7/246/QQyO8nGL"},SK='site-key';
+const un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const open=(k,b)=>crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},k,b.subarray(12));
+const aes=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+const get=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u+' '+r.status);return new Uint8Array(await r.arrayBuffer())};
+// 새로고침할 때 다시 묻지 않도록 이 탭에서만 열쇠를 기억한다
+const mem={get(){try{return sessionStorage.getItem(SK)}catch{return null}},set(v){try{sessionStorage.setItem(SK,v)}catch{}},del(){try{sessionStorage.removeItem(SK)}catch{}}};
+
+async function unwrap(pw){
+ const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw.trim().normalize('NFC')),'PBKDF2',false,['deriveKey']);
+ const k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:un(C.salt),iterations:C.iter},base,{name:'AES-GCM',length:256},false,['decrypt']);
+ const priv=await crypto.subtle.importKey('pkcs8',await open(k,un(C.priv)),{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);
+ return new Uint8Array(await crypto.subtle.decrypt({name:'RSA-OAEP'},priv,un(C.key)));
+}
+function pictures(key){ // 화면 가까이 온 그림만 내려받아 푼다
+ const HOLD=/^data:image\/svg\+xml,[^#]*#([0-9a-f]{24})$/,done=new Map();
+ const url=n=>{
+  if(!done.has(n)){const p=get('m/'+n+'.bin').then(b=>open(key,b)).then(b=>URL.createObjectURL(new Blob([b],{type:'image/webp'})));p.catch(()=>done.delete(n));done.set(n,p)}
+  return done.get(n)};
+ const load=async i=>{const s=i.getAttribute('src'),m=HOLD.exec(s||'');if(!m)return;try{const u=await url(m[1]);if(i.getAttribute('src')===s)i.src=u}catch(e){console.error(e)}};
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);load(e.target)}}),{rootMargin:'800px'});
+ const see=i=>{if(HOLD.test(i.getAttribute('src')||'')){io.unobserve(i);io.observe(i)}};
+ new MutationObserver(ms=>ms.forEach(m=>{
+  if(m.type==='attributes')return m.target.tagName==='IMG'&&see(m.target);
+  m.removedNodes.forEach(n=>{if(n.nodeType===1&&!n.isConnected)(n.tagName==='IMG'?[n]:n.querySelectorAll('img')).forEach(i=>io.unobserve(i))});
+  m.addedNodes.forEach(n=>{if(n.nodeType===1)(n.tagName==='IMG'?[n]:n.querySelectorAll('img')).forEach(see)});
+ })).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src']});
+ return url;
+}
+async function enter(raw){
+ const key=await aes(raw),zip=await open(key,await get('site.bin'));
+ const s=await new Response(new Blob([zip]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+ const css=document.createElement('style');css.textContent=s.css;document.getElementById('gateCss').replaceWith(css);
+ document.body.innerHTML=s.body;
+ const url=pictures(key);
+ window.DATA=s.data;
+ const js=document.createElement('script');js.textContent=s.app;document.body.append(js);
+ const hero=s.data.works.find(w=>w.id==='requiem')?.hero;
+ if(hero)url(hero.file.split('#')[1]).then(u=>{document.getElementById('hero').style.backgroundImage=`url("${u}")`}).catch(console.error);
+}
+const $=i=>document.getElementById(i),btn=document.querySelector('button');
+const busy=b=>{btn.disabled=b;btn.textContent=b?'여는 중':'들어가기'};
+$('gate').onsubmit=async e=>{
+ e.preventDefault();busy(true);$('msg').textContent='';
+ let raw;
+ try{raw=await unwrap($('pw').value)}catch{busy(false);$('msg').textContent='비밀번호가 맞지 않다.';$('pw').select();return}
+ try{await enter(raw);mem.set(btoa(String.fromCharCode(...raw)))}catch(x){console.error(x);if($('msg')){busy(false);$('msg').textContent='자료를 불러오지 못했다. 잠시 뒤 다시 시도한다.'}}
+};
+if(!window.isSecureContext||!crypto.subtle){btn.disabled=true;$('msg').textContent='https 주소로 열어야 한다.';return}
+const k=mem.get();
+if(k){busy(true);enter(un(k)).catch(x=>{console.error(x);mem.del();if($('msg'))busy(false)})}
+})();
+</script>
+</body>
+</html>
